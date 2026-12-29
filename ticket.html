@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>チケット</title>
-  <link rel="stylesheet" href="ticket.css?v=6">
+  <link rel="stylesheet" href="ticket.css?v=9">
 </head>
 <body>
   <main class="ticket-stage">
-    <!-- もぎり後画面A：最初から背面に存在。中身は次工程で実装します。 -->
+    <!-- もぎり後画面A -->
     <section class="after-screen-a" id="after-screen-a" aria-hidden="true">
       <header class="after-a-header">
         <button class="after-a-header__back" type="button" aria-label="戻る">‹</button>
@@ -19,11 +19,11 @@
       <div class="after-a-main">
         <article class="after-a-card">
           <div class="after-a-card__visual" aria-hidden="true">
-            <img class="after-a-joy-logo" src="joylogo.png" alt="">
+            <img class="after-a-joy-logo" src="joylogo.png.PNG" alt="">
           </div>
 
-          <img class="after-a-stamp after-a-stamp--a" src="tfc.png" alt="" aria-hidden="true">
-          <img class="after-a-stamp after-a-stamp--b" src="tfc2.png" alt="" aria-hidden="true">
+          <img class="after-a-stamp after-a-stamp--a" src="tfc.png.PNG" alt="" aria-hidden="true">
+          <img class="after-a-stamp after-a-stamp--b" src="tfc.png.PNG" alt="" aria-hidden="true">
 
           <div class="after-a-card__details">
             <section class="after-a-date-block" id="after-a-date" aria-label="公演日時">
@@ -42,7 +42,7 @@
                 </div>
                 <div class="after-a-time">
                   <span class="after-a-time__label">Start</span>
-                  <span class="after-a-time__value" id="after-a-start-time">00:45</span>
+                  <span class="after-a-time__value" id="after-a-start-time">14:30</span>
                 </div>
               </div>
             </section>
@@ -67,7 +67,7 @@
               </div>
 
               <section class="after-a-photo-block">
-                <img class="after-a-photo" id="after-a-photo" src="white.png" alt="チケット登録写真">
+                <img class="after-a-photo" id="after-a-photo" src="white.png.PNG" alt="チケット登録写真">
               </section>
             </div>
           </div>
@@ -91,18 +91,17 @@
             </div>
           </div>
           <div class="after-a-footer__lock" aria-hidden="true">
-            <img src="kye2.png" alt="">
+            <img src="key2.png.PNG" alt="">
           </div>
         </footer>
       </div>
 
-      <!-- ⑱ 下部ナビ画像用。画像受領後にこの枠へ1枚画像を配置 -->
       <div class="after-a-bottom-nav" aria-label="下部ナビゲーション">
-        <img class="after-a-bottom-nav__image" src="mogirigoft.png" alt="HOME、FC MEMBER、SHOP、TICKET、MY PAGE">
+        <img class="after-a-bottom-nav__image" src="mogirigoft.png.PNG" alt="HOME、FC MEMBER、SHOP、TICKET、MY PAGE">
       </div>
     </section>
 
-    <!-- 前面のチケットページ。スタンプ着地後、このレイヤーごと下へスライドします。 -->
+    <!-- 前面：入場チェック画面（顔写真なし） -->
     <section class="ticket-page" id="ticket-page">
       <header class="top-banner">
         <button class="top-banner__close" type="button" aria-label="閉じる">×</button>
@@ -113,7 +112,28 @@
           入場時にこの画面をスタッフにご提示ください
         </p>
 
-        <div class="top-banner__progress" id="entry-progress" aria-hidden="true"><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span></div>
+        <div class="top-banner__progress" id="entry-progress" aria-hidden="true">
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+        </div>
       </header>
 
       <section class="ticket-holder" aria-label="チケット名義">
@@ -127,7 +147,6 @@
       <section class="ticket-touch" aria-label="もぎり用タッチエリア">
         <div class="ticket-touch__target" id="ticket-touch-target">
           <svg class="ticket-touch__ring" viewBox="0 0 200 200" aria-hidden="true">
-            <!-- 灰色の点線とオレンジ弧を別々の開いたパスにし、点線の継ぎ目をなくす -->
             <path class="ticket-touch__guide" pathLength="100" d="M 40.2 35.4 A 88 88 0 1 1 35.4 159.8"></path>
             <path class="ticket-touch__accent" d="M 35.4 159.8 A 88 88 0 0 1 40.2 35.4"></path>
           </svg>
@@ -135,11 +154,9 @@
         </div>
       </section>
 
-      <section class="ticket-photo" aria-label="チケット写真">
-        <img class="ticket-photo__image" id="ticket-photo-image" src="white.png" alt="チケット登録写真">
-      </section>
+      <!-- 入場チェック画面の顔写真は非表示（削除済み） -->
 
-      <img class="ticket-stamp" id="ticket-stamp" src="joystamp.png" alt="" aria-hidden="true">
+      <img class="ticket-stamp" id="ticket-stamp" src="joystamp.png.PNG" alt="" aria-hidden="true">
 
       <div class="ticket-bottom">
         <section class="ticket-dot" aria-hidden="true">
@@ -158,7 +175,7 @@
             </div>
           </div>
           <div class="ticket-footer__lock" aria-hidden="true">
-            <img src="kye2.png" alt="">
+            <img src="key2.png.PNG" alt="">
           </div>
         </footer>
       </div>
@@ -216,12 +233,10 @@
     const photo = data['after-photo-data'] || data['ticket-photo-data'];
     if (photo) {
       const imgA = document.getElementById('after-a-photo');
-      const imgT = document.getElementById('ticket-photo-image');
       if (imgA) imgA.src = photo;
-      if (imgT) imgT.src = photo;
     }
   })();
   </script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
