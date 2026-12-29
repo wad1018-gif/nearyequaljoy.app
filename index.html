@@ -160,5 +160,35 @@
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="form.js"></script>
+  <script>
+window.addEventListener('load', () => {
+  const btn = document.getElementById('open-ticket');
+  if (!btn) return;
+
+  // 古いクリック処理（ポップアップ）を無効化するため要素を複製して差し替え
+  const clone = btn.cloneNode(true);
+  btn.replaceWith(clone);
+
+  clone.addEventListener('click', () => {
+    const form = document.getElementById('ticket-form');
+    const data = { _checkbox: {} };
+
+    if (form) {
+      form.querySelectorAll('input[type="text"], input[type="hidden"], input[type="date"], textarea, select').forEach(el => {
+        if (el.id) data[el.id] = el.value;
+      });
+      form.querySelectorAll('input[type="checkbox"]').forEach(el => {
+        if (el.id) data._checkbox[el.id] = el.checked;
+      });
+    }
+
+    try {
+      localStorage.setItem('ticket-form-data-v1', JSON.stringify(data));
+    } catch (e) {}
+
+    window.location.href = 'ticket.html';
+  });
+});
+</script>
 </body>
 </html>
