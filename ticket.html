@@ -1,13 +1,15 @@
+<!-- ticket.html -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>チケット</title>
-  <link rel="stylesheet" href="ticket.css">
+  <link rel="stylesheet" href="ticket.css?v=4">
 </head>
 <body>
   <main class="ticket-stage">
+    <!-- もぎり後画面A：最初から背面に存在。中身は次工程で実装します。 -->
     <section class="after-screen-a" id="after-screen-a" aria-hidden="true">
       <header class="after-a-header">
         <button class="after-a-header__back" type="button" aria-label="戻る">‹</button>
@@ -95,11 +97,13 @@
         </footer>
       </div>
 
+      <!-- ⑱ 下部ナビ画像用。画像受領後にこの枠へ1枚画像を配置 -->
       <div class="after-a-bottom-nav" aria-label="下部ナビゲーション">
         <img class="after-a-bottom-nav__image" src="mogirigoft.png" alt="HOME、FC MEMBER、SHOP、TICKET、MY PAGE">
       </div>
     </section>
 
+    <!-- 前面のチケットページ。スタンプ着地後、このレイヤーごと下へスライドします。 -->
     <section class="ticket-page" id="ticket-page">
       <header class="top-banner">
         <button class="top-banner__close" type="button" aria-label="閉じる">×</button>
@@ -110,28 +114,7 @@
           入場時にこの画面をスタッフにご提示ください
         </p>
 
-        <div class="top-banner__progress" id="entry-progress" aria-hidden="true">
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment"></span>
-          <span class="top-banner__progress-segment is-off"></span>
-          <span class="top-banner__progress-segment is-off"></span>
-          <span class="top-banner__progress-segment is-off"></span>
-          <span class="top-banner__progress-segment is-off"></span>
-          <span class="top-banner__progress-segment is-off"></span>
-          <span class="top-banner__progress-segment is-off"></span>
-        </div>
+        <div class="top-banner__progress" id="entry-progress" aria-hidden="true"><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span><span class="top-banner__progress-segment is-off"></span></div>
       </header>
 
       <section class="ticket-holder" aria-label="チケット名義">
@@ -145,6 +128,7 @@
       <section class="ticket-touch" aria-label="もぎり用タッチエリア">
         <div class="ticket-touch__target" id="ticket-touch-target">
           <svg class="ticket-touch__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <!-- 灰色の点線とオレンジ弧を別々の開いたパスにし、点線の継ぎ目をなくす -->
             <path class="ticket-touch__guide" pathLength="100" d="M 40.2 35.4 A 88 88 0 1 1 35.4 159.8"></path>
             <path class="ticket-touch__accent" d="M 35.4 159.8 A 88 88 0 0 1 40.2 35.4"></path>
           </svg>
@@ -186,38 +170,46 @@
   (function () {
     const raw = localStorage.getItem('ticket-form-data-v1');
     if (!raw) return;
+
     let data;
     try { data = JSON.parse(raw); } catch { return; }
 
     const set = (id, val) => {
       const el = document.getElementById(id);
-      if (el && val != null && val !== '') el.textContent = val;
+      if (el && val != null) el.textContent = val;
     };
 
-    if (data['after-year-input']) set('after-a-year', data['after-year-input']);
+    set('after-a-year', data['after-year-input']);
 
     if (data['after-date-input']) {
-      const [m, d] = String(data['after-date-input']).split('/');
-      if (m && d) set('after-a-date-main', `${m.padStart(2,'0')}.${d.padStart(2,'0')}`);
-      else set('after-a-date-main', data['after-date-input']);
+      const parts = String(data['after-date-input']).split('/');
+      if (parts.length === 2) {
+        const mm = parts[0].padStart(2, '0');
+        const dd = parts[1].padStart(2, '0');
+        set('after-a-date-main', `${mm}.${dd}`);
+      } else {
+        set('after-a-date-main', data['after-date-input']);
+      }
     }
 
-    if (data['after-weekday-input']) set('after-a-weekday', data['after-weekday-input']);
-    if (data['after-open-input']) set('after-a-open-time', data['after-open-input']);
-    if (data['after-start-input']) set('after-a-start-time', data['after-start-input']);
-    if (data['after-venue-input']) set('after-a-venue', data['after-venue-input']);
+    set('after-a-weekday', data['after-weekday-input']);
+    set('after-a-open-time', data['after-open-input']);
+    set('after-a-start-time', data['after-start-input']);
+    set('after-a-venue', data['after-venue-input']);
 
     const seat = data['after-seat-input'] || data['ticket-seat-input'];
-    if (seat) {
+    if (seat != null) {
       set('after-a-seat', seat);
       set('ticket-seat', seat);
     }
 
-    if (data['after-seat-type-input']) set('after-a-seat-type', data['after-seat-type-input']);
+    set('after-a-seat-type', data['after-seat-type-input']);
 
     const holder = data['after-holder-input'] || data['ticket-holder-name-input'];
-    if (holder) {
-      const h = holder.includes('さま') ? holder : holder + ' さま';
+    if (holder != null) {
+      const h = holder.includes('\n') || holder.includes('さま')
+        ? holder
+        : holder + ' さま';
       set('after-a-holder', h);
       set('ticket-holder-name', h);
     }
@@ -231,6 +223,6 @@
     }
   })();
   </script>
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
