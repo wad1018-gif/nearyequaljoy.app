@@ -38,23 +38,6 @@ html, body {
 }
 .after-screen-a.is-revealed { opacity: 1; }
 
-.after-a-bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.after-a-header,
-.after-a-main,
-.after-a-bottom-nav {
-  position: relative;
-  z-index: 1;
-}
-
 .after-a-header {
   flex-shrink: 0;
   height: 56px;
@@ -64,6 +47,8 @@ html, body {
   padding: 0 12px;
   background: #141414;
   color: #fff;
+  position: relative;
+  z-index: 1;
 }
 .after-a-header__back {
   width: 40px;
@@ -100,6 +85,8 @@ html, body {
 }
 
 .after-a-main {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -333,6 +320,8 @@ html, body {
 }
 
 .after-a-bottom-nav {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
   background: #fff;
   line-height: 0;
@@ -353,8 +342,6 @@ html, body {
   z-index: 2;
   background: #fff;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .ticket-page.is-sliding-down {
@@ -363,11 +350,9 @@ html, body {
 
 .top-banner {
   position: relative;
-  flex-shrink: 0;
   padding: 18px 16px 20px;
   text-align: center;
   border-bottom: 1px solid #eee;
-  background: #fff;
 }
 .top-banner__close {
   position: absolute;
@@ -404,7 +389,9 @@ html, body {
   background: #ddd;
   border-radius: 2px;
 }
-.top-banner__progress-segment.is-off { background: #ddd; }
+.top-banner__progress-segment.is-off {
+  background: #ddd;
+}
 
 @keyframes progress-wave {
   0%   { opacity: 0.25; }
@@ -437,7 +424,6 @@ html, body {
 }
 
 .ticket-holder {
-  flex-shrink: 0;
   padding: 24px 20px 4px;
   text-align: center;
 }
@@ -449,7 +435,6 @@ html, body {
 }
 
 .ticket-seat {
-  flex-shrink: 0;
   padding: 4px 20px 8px;
   text-align: center;
 }
@@ -462,12 +447,9 @@ html, body {
 }
 
 .ticket-touch {
-  flex: 1;
-  min-height: 260px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 8px 0;
+  padding: 16px 0;
 }
 .ticket-touch__target {
   position: relative;
@@ -512,7 +494,6 @@ html, body {
 }
 
 .ticket-photo {
-  flex-shrink: 0;
   display: flex;
   justify-content: center;
   padding: 0 20px 16px;
@@ -520,8 +501,6 @@ html, body {
 .ticket-photo__image {
   width: 96px;
   height: 96px;
-  max-width: none;
-  max-height: none;
   border-radius: 10px;
   object-fit: cover;
   display: block;
@@ -530,8 +509,8 @@ html, body {
 }
 
 .ticket-stamp {
-  position: absolute;
-  top: 48%;
+  position: fixed;
+  top: 50%;
   left: 50%;
   width: 170px;
   height: 170px;
@@ -548,11 +527,14 @@ html, body {
 }
 
 .ticket-bottom {
-  flex-shrink: 0;
   padding: 4px 16px 28px;
   background: #fff;
 }
-.ticket-dot { display: flex; justify-content: center; margin-bottom: 14px; }
+.ticket-dot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
 .ticket-dot__mark {
   width: 8px;
   height: 8px;
