@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チケットもぎり</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="form-page">
+    <header class="form-header">
+      <div class="form-logo" aria-label="JOY" role="img">JOY</div>
+    </header>
+
+    <form id="ticket-form" class="ticket-form" novalidate>
+      <!-- 01 BEFORE ENTRY -->
+      <section class="form-section" aria-labelledby="before-heading">
+        <header class="section-header">
+          <div>
+            <p class="section-kicker">BEFORE ENTRY</p>
+            <h2 id="before-heading">もぎりページ</h2>
+          </div>
+          <span class="section-index" aria-hidden="true">01</span>
+        </header>
+
+        <label class="line-field">
+          <span class="field-label">名義</span>
+          <textarea id="ticket-holder-name-input" name="ticketHolderName" rows="1"></textarea>
+        </label>
+
+        <label class="line-field">
+          <span class="field-label">座席</span>
+          <textarea id="ticket-seat-input" name="ticketSeat" rows="1"></textarea>
+        </label>
+
+        <div class="photo-field">
+          <span class="field-label">写真</span>
+          <label class="photo-picker">
+            <input type="file" id="ticket-photo-file" accept="image/*" hidden>
+            <span class="photo-picker__button">写真を選ぶ</span>
+          </label>
+          <div class="photo-picker__preview-wrap">
+            <img id="ticket-photo-preview" class="photo-picker__preview" alt="" hidden>
+            <button type="button" id="ticket-photo-clear"
+                    class="photo-picker__clear" aria-label="写真を削除" hidden>×</button>
+          </div>
+          <input type="hidden" id="ticket-photo-data" name="ticketPhotoData" value="">
+        </div>
+      </section>
+
+      <!-- 02 AFTER ENTRY -->
+      <section class="form-section" aria-labelledby="after-heading">
+        <header class="section-header">
+          <div>
+            <p class="section-kicker">AFTER ENTRY</p>
+            <h2 id="after-heading">もぎり後ページ</h2>
+          </div>
+          <span class="section-index" aria-hidden="true">02</span>
+        </header>
+
+        <label class="line-field date-field">
+          <span class="field-label">公演日</span>
+          <input type="date" id="after-date-picker"
+                 min="2025-01-01" max="2030-12-31" aria-label="公演日">
+        </label>
+        <input type="hidden" id="after-year-input" name="afterYear" value="">
+        <input type="hidden" id="after-date-input" name="afterDate" value="">
+        <input type="hidden" id="after-weekday-input" name="afterWeekday" value="">
+
+        <div class="time-grid">
+          <label class="line-field time-field">
+            <span class="field-label">OPEN</span>
+            <select id="after-open-input" name="afterOpen" aria-label="開場時間"></select>
+          </label>
+          <label class="line-field time-field">
+            <span class="field-label">START</span>
+            <select id="after-start-input" name="afterStart" aria-label="開演時間"></select>
+          </label>
+        </div>
+
+        <label class="line-field">
+          <span class="field-label">会場名</span>
+          <textarea id="after-venue-input" name="afterVenue" rows="1"></textarea>
+        </label>
+
+        <div class="linked-field">
+          <div class="linked-field__head">
+            <span class="field-label">座席</span>
+            <label class="same-control">
+              <input type="checkbox" id="same-seat" checked>
+              <span class="same-control__track" aria-hidden="true">
+                <span class="same-control__thumb"></span>
+              </span>
+              <span class="same-control__label">もぎりページと同じ</span>
+            </label>
+          </div>
+          <textarea class="linked-field__input" id="after-seat-input"
+                    name="afterSeat" rows="1" disabled></textarea>
+        </div>
+
+        <label class="line-field">
+          <span class="field-label">座席種</span>
+          <textarea id="after-seat-type-input" name="afterSeatType" rows="1"></textarea>
+        </label>
+
+        <div class="linked-field">
+          <div class="linked-field__head">
+            <span class="field-label">名義</span>
+            <label class="same-control">
+              <input type="checkbox" id="same-holder" checked>
+              <span class="same-control__track" aria-hidden="true">
+                <span class="same-control__thumb"></span>
+              </span>
+              <span class="same-control__label">もぎりページと同じ</span>
+            </label>
+          </div>
+          <textarea class="linked-field__input" id="after-holder-input"
+                    name="afterHolder" rows="1" disabled></textarea>
+        </div>
+
+        <div class="linked-field">
+          <div class="linked-field__head">
+            <span class="field-label">写真</span>
+            <label class="same-control">
+              <input type="checkbox" id="same-photo" checked>
+              <span class="same-control__track" aria-hidden="true">
+                <span class="same-control__thumb"></span>
+              </span>
+              <span class="same-control__label">もぎりページと同じ</span>
+            </label>
+          </div>
+          <label class="photo-picker">
+            <input type="file" id="after-photo-file" accept="image/*" hidden disabled>
+            <span class="photo-picker__button">写真を選ぶ</span>
+          </label>
+          <div class="photo-picker__preview-wrap">
+            <img id="after-photo-preview" class="photo-picker__preview" alt="" hidden>
+            <button type="button" id="after-photo-clear"
+                    class="photo-picker__clear" aria-label="写真を削除" hidden>×</button>
+          </div>
+          <input type="hidden" id="after-photo-data" name="afterPhotoData" value="">
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <nav class="action-dock" aria-label="フォーム操作">
+    <div class="action-dock__surface">
+      <button type="submit" form="ticket-form" class="dock-button dock-button--save">
+        <span class="dock-button__label">保存</span>
+      </button>
+      <button type="button" id="open-ticket" class="dock-button dock-button--ticket">
+        <span class="dock-button__label">チケット</span>
+      </button>
+      <button type="button" id="reset-form" class="dock-button dock-button--reset">
+        <span class="dock-button__label">削除</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="form.js"></script>
+</body>
+</html>
