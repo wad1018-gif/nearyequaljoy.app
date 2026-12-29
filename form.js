@@ -7,7 +7,6 @@
 
   if (!form) return;
 
-  /* ---------- 1. 時間セレクト（10:00〜20:00・5分刻み） ---------- */
   function buildTimeOptions(select, startHour = 10, endHour = 20) {
     if (!select) return;
     select.innerHTML = '';
@@ -34,7 +33,6 @@
   buildTimeOptions($('#after-open-input'));
   buildTimeOptions($('#after-start-input'));
 
-  /* ---------- 2. 画像圧縮 ---------- */
   function compressImage(file, maxSize = 1000, quality = 0.82) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -61,7 +59,6 @@
     });
   }
 
-  /* ---------- 3. 要素参照 ---------- */
   const ticketPhotoFile = $('#ticket-photo-file');
   const ticketPhotoPreview = $('#ticket-photo-preview');
   const ticketPhotoClear = $('#ticket-photo-clear');
@@ -86,7 +83,6 @@
     }
   }
 
-  /* ---------- 4. 写真フィールド ---------- */
   function bindPhotoField(fileInput, preview, clearBtn, dataInput, onChange) {
     if (!fileInput || !dataInput) return;
 
@@ -115,23 +111,11 @@
     }
   }
 
-  bindPhotoField(
-    ticketPhotoFile,
-    ticketPhotoPreview,
-    ticketPhotoClear,
-    ticketPhotoData,
-    () => syncPhoto()
-  );
+  bindPhotoField(ticketPhotoFile, ticketPhotoPreview, ticketPhotoClear,
+    ticketPhotoData, () => syncPhoto());
+  bindPhotoField(afterPhotoFile, afterPhotoPreview, afterPhotoClear,
+    afterPhotoData, () => updateAfterPreview());
 
-  bindPhotoField(
-    afterPhotoFile,
-    afterPhotoPreview,
-    afterPhotoClear,
-    afterPhotoData,
-    () => updateAfterPreview()
-  );
-
-  /* ---------- 5. 写真の連動 ---------- */
   function updateAfterPreview() {
     if (!samePhoto) return;
     const same = samePhoto.checked;
@@ -156,7 +140,6 @@
   if (samePhoto) samePhoto.addEventListener('change', syncPhoto);
   syncPhoto();
 
-  /* ---------- 6. 座席・名義の連動 ---------- */
   function bindLinked(checkboxId, targetId, sourceId) {
     const cb = $(checkboxId);
     const target = $(targetId);
@@ -181,7 +164,6 @@
   bindLinked('#same-seat', '#after-seat-input', '#ticket-seat-input');
   bindLinked('#same-holder', '#after-holder-input', '#ticket-holder-name-input');
 
-  /* ---------- 7. 公演日 ---------- */
   const datePicker = $('#after-date-picker');
   const yearInput = $('#after-year-input');
   const dateInput = $('#after-date-input');
@@ -205,7 +187,6 @@
   if (datePicker) datePicker.addEventListener('change', updateDateHidden);
   updateDateHidden();
 
-  /* ---------- 8. textarea自動リサイズ ---------- */
   function resizeAllTextareas() {
     form.querySelectorAll('textarea').forEach((el) => {
       el.style.height = 'auto';
@@ -223,7 +204,6 @@
     resizeAllTextareas();
   }
 
-  /* ---------- 9. 保存・復元 ---------- */
   const FIELD_SELECTOR =
     'input[type="text"], input[type="hidden"], input[type="date"], textarea, select';
 
@@ -313,7 +293,6 @@
     toast._timer = setTimeout(() => toast.classList.remove('show'), 1800);
   }
 
-  /* ---------- 10. イベント ---------- */
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     save();

@@ -39,23 +39,15 @@ html, body {
 }
 .after-screen-a.is-revealed { opacity: 1; }
 
-.after-a-bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .after-a-header {
   flex-shrink: 0;
-  height: 56px;
+  height: calc(56px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding-left: 12px;
+  padding-right: 12px;
   background: #141414;
   color: #fff;
   position: relative;
@@ -77,6 +69,7 @@ html, body {
 .after-a-header__title {
   position: absolute;
   left: 50%;
+  bottom: 8px;
   transform: translateX(-50%);
   margin: 0;
   font-size: 17px;
@@ -112,23 +105,25 @@ html, body {
   background: #fff;
   color: #111;
   border-radius: 14px;
-  padding: 20px 18px 22px;
-  min-height: 65vh;
+  padding: 18px 18px 20px;
+  min-height: 62vh;
   display: flex;
   flex-direction: column;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   overflow: hidden;
-  flex-shrink: 0; /* カードが縮んで下部が切れるのを防止 */
+  flex-shrink: 0;
 }
 
 .after-a-card__visual {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   flex-shrink: 0;
 }
+
+/* ロゴ縮小 */
 .after-a-joy-logo {
-  width: 82%;
-  max-width: 300px;
+  width: 62%;
+  max-width: 210px;
   height: auto;
   display: inline-block;
 }
@@ -140,11 +135,12 @@ html, body {
   mix-blend-mode: multiply;
   opacity: 0.9;
 }
+/* ロゴ縮小に合わせてスタンプも調整 */
 .after-a-stamp--a {
-  width: 175px;
+  width: 140px;
   height: auto;
-  top: 165px;
-  right: -10px;
+  top: 120px;
+  right: -6px;
   transform: rotate(8deg);
 }
 .after-a-stamp--b { display: none; }
@@ -239,7 +235,7 @@ html, body {
 
 .after-a-lower-grid {
   margin-top: auto;
-  padding-top: 20px; /* 60pxから縮小：中身切れ防止 */
+  padding-top: 20px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -268,9 +264,7 @@ html, body {
   white-space: pre-wrap;
 }
 
-.after-a-photo-block {
-  flex-shrink: 0;
-}
+.after-a-photo-block { flex-shrink: 0; }
 .after-a-photo {
   width: 84px;
   height: 84px;
@@ -281,7 +275,7 @@ html, body {
 
 .after-a-dot {
   position: relative;
-  height: 46px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -354,7 +348,7 @@ html, body {
   flex-shrink: 0;
   background: #fff;
   line-height: 0;
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 .after-a-bottom-nav__image {
   width: 100%;
@@ -380,13 +374,13 @@ html, body {
 
 .top-banner {
   position: relative;
-  padding: 18px 16px 20px;
+  padding: calc(18px + env(safe-area-inset-top)) 16px 20px;
   text-align: center;
   border-bottom: 1px solid #eee;
 }
 .top-banner__close {
   position: absolute;
-  top: 12px;
+  top: calc(12px + env(safe-area-inset-top));
   left: 12px;
   width: 32px;
   height: 32px;
@@ -525,21 +519,6 @@ html, body {
   pointer-events: none;
 }
 
-.ticket-photo {
-  display: flex;
-  justify-content: center;
-  padding: 0 20px 16px;
-}
-.ticket-photo__image {
-  width: 96px;
-  height: 96px;
-  border-radius: 10px;
-  object-fit: cover;
-  display: block;
-  background: #f2f2f2;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
 .ticket-stamp {
   position: fixed;
   top: 50%;
@@ -559,7 +538,7 @@ html, body {
 }
 
 .ticket-bottom {
-  padding: 4px 16px 28px;
+  padding: 4px 16px calc(28px + env(safe-area-inset-bottom));
   background: #fff;
 }
 .ticket-dot {

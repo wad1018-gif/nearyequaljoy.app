@@ -2,9 +2,12 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>チケット</title>
-  <link rel="stylesheet" href="ticket.css?v=9">
+  <link rel="stylesheet" href="ticket.css?v=10">
 </head>
 <body>
   <main class="ticket-stage">
@@ -23,7 +26,6 @@
           </div>
 
           <img class="after-a-stamp after-a-stamp--a" src="tfc.png.PNG" alt="" aria-hidden="true">
-          <img class="after-a-stamp after-a-stamp--b" src="tfc.png.PNG" alt="" aria-hidden="true">
 
           <div class="after-a-card__details">
             <section class="after-a-date-block" id="after-a-date" aria-label="公演日時">
@@ -154,8 +156,6 @@
         </div>
       </section>
 
-      <!-- 入場チェック画面の顔写真は非表示（削除済み） -->
-
       <img class="ticket-stamp" id="ticket-stamp" src="joystamp.png.PNG" alt="" aria-hidden="true">
 
       <div class="ticket-bottom">
@@ -237,6 +237,6 @@
     }
   })();
   </script>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

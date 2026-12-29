@@ -10,30 +10,40 @@
 
   let stamped = false;
 
-  touchTarget.addEventListener('click', () => {
-    if (stamped) return;
-    stamped = true;
+  if (touchTarget) {
+    touchTarget.addEventListener('click', () => {
+      if (stamped) return;
+      stamped = true;
 
-    touchTarget.classList.add('is-tapped');
-    stamp.classList.add('is-visible');
+      touchTarget.classList.add('is-tapped');
+      if (stamp) stamp.classList.add('is-visible');
 
-    setTimeout(() => {
-      ticketPage.classList.add('is-sliding-down');
-      afterScreen.setAttribute('aria-hidden', 'false');
-      afterScreen.classList.add('is-revealed');
-    }, 600);
-  });
+      setTimeout(() => {
+        if (ticketPage) ticketPage.classList.add('is-sliding-down');
+        if (afterScreen) {
+          afterScreen.setAttribute('aria-hidden', 'false');
+          afterScreen.classList.add('is-revealed');
+        }
+      }, 600);
+    });
+  }
 
-  backBtn.addEventListener('click', () => {
-    ticketPage.classList.remove('is-sliding-down');
-    afterScreen.setAttribute('aria-hidden', 'true');
-    afterScreen.classList.remove('is-revealed');
-    stamp.classList.remove('is-visible');
-    touchTarget.classList.remove('is-tapped');
-    stamped = false;
-  });
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      if (ticketPage) ticketPage.classList.remove('is-sliding-down');
+      if (afterScreen) {
+        afterScreen.setAttribute('aria-hidden', 'true');
+        afterScreen.classList.remove('is-revealed');
+      }
+      if (stamp) stamp.classList.remove('is-visible');
+      if (touchTarget) touchTarget.classList.remove('is-tapped');
+      stamped = false;
+    });
+  }
 
-  closeBtn.addEventListener('click', () => {
-    window.location.href = 'index.html';
-  });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+  }
 })();
