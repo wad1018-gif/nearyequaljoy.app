@@ -1,4 +1,3 @@
-/* script.js */
 (function () {
   'use strict';
 
@@ -9,7 +8,7 @@
   const backBtn     = document.querySelector('.after-a-header__back');
   const closeBtn    = document.querySelector('.top-banner__close');
 
-  /* 背景動画をJSで挿入（HTMLにはvideoタグを書かない） */
+  /* 背景動画をJSで挿入（ファイル名 bg.mp4.MP4 に対応） */
   let bgVideo = document.getElementById('after-bg-video');
   if (afterScreen && !bgVideo) {
     bgVideo = document.createElement('video');
@@ -25,7 +24,7 @@
     bgVideo.preload = 'auto';
 
     const source = document.createElement('source');
-    source.src = 'bg.mp4';
+    source.src = 'bg.mp4.MP4';
     source.type = 'video/mp4';
     bgVideo.appendChild(source);
 

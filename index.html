@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>チケットもぎり</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <main class="form-page">
@@ -13,7 +13,6 @@
     </header>
 
     <form id="ticket-form" class="ticket-form" novalidate>
-      <!-- 01 BEFORE ENTRY -->
       <section class="form-section" aria-labelledby="before-heading">
         <header class="section-header">
           <div>
@@ -48,7 +47,6 @@
         </div>
       </section>
 
-      <!-- 02 AFTER ENTRY -->
       <section class="form-section" aria-labelledby="after-heading">
         <header class="section-header">
           <div>
@@ -158,37 +156,6 @@
     </div>
   </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="form.js"></script>
-  <script>
-window.addEventListener('load', () => {
-  const btn = document.getElementById('open-ticket');
-  if (!btn) return;
-
-  // 古いクリック処理（ポップアップ）を無効化するため要素を複製して差し替え
-  const clone = btn.cloneNode(true);
-  btn.replaceWith(clone);
-
-  clone.addEventListener('click', () => {
-    const form = document.getElementById('ticket-form');
-    const data = { _checkbox: {} };
-
-    if (form) {
-      form.querySelectorAll('input[type="text"], input[type="hidden"], input[type="date"], textarea, select').forEach(el => {
-        if (el.id) data[el.id] = el.value;
-      });
-      form.querySelectorAll('input[type="checkbox"]').forEach(el => {
-        if (el.id) data._checkbox[el.id] = el.checked;
-      });
-    }
-
-    try {
-      localStorage.setItem('ticket-form-data-v1', JSON.stringify(data));
-    } catch (e) {}
-
-    window.location.href = 'ticket.html';
-  });
-});
-</script>
+  <script src="form.js?v=5"></script>
 </body>
 </html>
