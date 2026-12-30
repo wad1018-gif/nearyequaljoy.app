@@ -6,11 +6,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JOY">
+  <link rel="apple-touch-icon" href="joylogo.png.PNG">
+  <link rel="manifest" href="manifest.json">
   <title>チケットもぎり</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="ticket.css?v=22">
 </head>
 <body>
-  <main class="form-page">
+  <!-- フォーム画面 -->
+  <main class="form-page" id="form-page">
     <header class="form-header">
       <div class="form-logo" aria-label="JOY" role="img">JOY</div>
     </header>
@@ -145,7 +150,181 @@
     </form>
   </main>
 
-  <nav class="action-dock" aria-label="フォーム操作">
+  <!-- チケット画面 -->
+  <main class="ticket-stage" id="ticket-stage" hidden>
+    <!-- もぎり後画面A -->
+    <section class="after-screen-a" id="after-screen-a" aria-hidden="true">
+      <header class="after-a-header">
+        <button class="after-a-header__back" type="button" aria-label="戻る">‹</button>
+        <h2 class="after-a-header__title">チケット</h2>
+        <button class="after-a-header__details" type="button">公演詳細</button>
+      </header>
+
+      <div class="after-a-main">
+        <article class="after-a-card">
+          <div class="after-a-card__visual" aria-hidden="true">
+            <img class="after-a-joy-logo" src="joylogo.png.PNG" alt="">
+          </div>
+
+          <img class="after-a-stamp after-a-stamp--a" src="tfc.png.PNG" alt="" aria-hidden="true">
+          <img class="after-a-stamp after-a-stamp--b" src="tfc.png.PNG" alt="" aria-hidden="true">
+
+          <div class="after-a-card__details">
+            <section class="after-a-date-block" id="after-a-date" aria-label="公演日時">
+              <div class="after-a-date-block__left">
+                <div class="after-a-year" id="after-a-year"></div>
+                <div class="after-a-date-row">
+                  <span class="after-a-date-main" id="after-a-date-main"></span>
+                  <span class="after-a-weekday" id="after-a-weekday"></span>
+                </div>
+              </div>
+
+              <div class="after-a-date-block__right">
+                <div class="after-a-time">
+                  <span class="after-a-time__label">Open</span>
+                  <span class="after-a-time__value" id="after-a-open-time"></span>
+                </div>
+                <div class="after-a-time">
+                  <span class="after-a-time__label">Start</span>
+                  <span class="after-a-time__value" id="after-a-start-time"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="after-a-venue-block">
+              <p class="after-a-venue" id="after-a-venue"></p>
+            </section>
+
+            <section class="after-a-seat-block">
+              <p class="after-a-seat" id="after-a-seat"></p>
+            </section>
+
+            <div class="after-a-lower-grid">
+              <div class="after-a-lower-grid__left">
+                <section class="after-a-seat-type-block">
+                  <p class="after-a-seat-type" id="after-a-seat-type"></p>
+                </section>
+
+                <section class="after-a-holder-block">
+                  <p class="after-a-holder" id="after-a-holder"></p>
+                </section>
+              </div>
+
+              <section class="after-a-photo-block">
+                <img class="after-a-photo" id="after-a-photo" src="white.png.PNG" alt="チケット登録写真">
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <div class="after-a-dot" aria-hidden="true">
+          <span class="after-a-dot__count">1/1</span>
+        </div>
+
+        <div class="after-a-spacer" aria-hidden="true"></div>
+
+        <footer class="after-a-footer" aria-label="チケット注意事項">
+          <div class="after-a-footer__notice">
+            <div class="after-a-footer__cell after-a-footer__cell--left">
+              <span>特定チケット</span>
+              <span>無断有償譲渡禁止</span>
+            </div>
+            <div class="after-a-footer__cell after-a-footer__cell--right">
+              <span>購入者の氏名・連絡先を確認済</span>
+              <span>事前確認された方以外は入場不可</span>
+            </div>
+          </div>
+          <div class="after-a-footer__lock" aria-hidden="true">
+            <img src="key2.png.PNG" alt="">
+          </div>
+        </footer>
+      </div>
+
+      <div class="after-a-bottom-nav" aria-label="下部ナビゲーション">
+        <img class="after-a-bottom-nav__image" src="mogirigoft.png.PNG" alt="HOME、FC MEMBER、SHOP、TICKET、MY PAGE">
+      </div>
+    </section>
+
+    <!-- 前面：入場チェック画面 -->
+    <section class="ticket-page" id="ticket-page">
+      <header class="top-banner">
+        <button class="top-banner__close" type="button" aria-label="閉じる">×</button>
+
+        <h1 class="top-banner__title">入場チェック</h1>
+
+        <p class="top-banner__message">
+          入場時にこの画面をスタッフにご提示ください
+        </p>
+
+        <div class="top-banner__progress" id="entry-progress" aria-hidden="true">
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+          <span class="top-banner__progress-segment is-off"></span>
+        </div>
+      </header>
+
+      <section class="ticket-holder" aria-label="チケット名義">
+        <p class="ticket-holder__name" id="ticket-holder-name"></p>
+      </section>
+
+      <section class="ticket-seat" aria-label="座席">
+        <p class="ticket-seat__text" id="ticket-seat"></p>
+      </section>
+
+      <section class="ticket-touch" aria-label="もぎり用タッチエリア">
+        <div class="ticket-touch__target" id="ticket-touch-target">
+          <svg class="ticket-touch__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <path class="ticket-touch__guide" pathLength="100" d="M 40.2 35.4 A 88 88 0 1 1 35.4 159.8"></path>
+            <path class="ticket-touch__accent" d="M 35.4 159.8 A 88 88 0 0 1 40.2 35.4"></path>
+          </svg>
+          <div class="ticket-touch__count" aria-hidden="true">1 / 1</div>
+        </div>
+      </section>
+
+      <img class="ticket-stamp" id="ticket-stamp" src="joystamp.png.PNG" alt="" aria-hidden="true">
+
+      <div class="ticket-bottom">
+        <section class="ticket-dot" aria-hidden="true">
+          <span class="ticket-dot__mark"></span>
+        </section>
+
+        <footer class="ticket-footer" aria-label="チケット注意事項">
+          <div class="ticket-footer__notice">
+            <div class="ticket-footer__cell ticket-footer__cell--left">
+              <span>特定チケット</span>
+              <span>無断有償譲渡禁止</span>
+            </div>
+            <div class="ticket-footer__cell ticket-footer__cell--right">
+              <span>購入者の氏名・連絡先を確認済</span>
+              <span>事前確認された方以外は入場不可</span>
+            </div>
+          </div>
+          <div class="ticket-footer__lock" aria-hidden="true">
+            <img src="key2.png.PNG" alt="">
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <nav class="action-dock" id="action-dock" aria-label="フォーム操作">
     <div class="action-dock__surface">
       <button type="submit" form="ticket-form" class="dock-button dock-button--save">
         <span class="dock-button__label">保存</span>
@@ -159,6 +338,65 @@
     </div>
   </nav>
 
-  <script src="form.js?v=6"></script>
+  <script>
+  window.applyTicketData = function () {
+    const raw = localStorage.getItem('ticket-form-data-v1');
+    if (!raw) return;
+
+    let data;
+    try { data = JSON.parse(raw); } catch { return; }
+
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = (val != null ? val : '');
+    };
+
+    set('after-a-year', data['after-year-input']);
+
+    if (data['after-date-input']) {
+      const parts = String(data['after-date-input']).split('/');
+      if (parts.length === 2) {
+        const mm = parts[0].padStart(2, '0');
+        const dd = parts[1].padStart(2, '0');
+        set('after-a-date-main', `${mm}.${dd}`);
+      } else {
+        set('after-a-date-main', data['after-date-input']);
+      }
+    } else {
+      set('after-a-date-main', '');
+    }
+
+    set('after-a-weekday', data['after-weekday-input']);
+    set('after-a-open-time', data['after-open-input']);
+    set('after-a-start-time', data['after-start-input']);
+    set('after-a-venue', data['after-venue-input']);
+
+    const seat = data['after-seat-input'] || data['ticket-seat-input'];
+    set('after-a-seat', seat);
+    set('ticket-seat', seat);
+
+    set('after-a-seat-type', data['after-seat-type-input']);
+
+    const holder = data['after-holder-input'] || data['ticket-holder-name-input'];
+    if (holder) {
+      const h = holder.includes('\n') || holder.includes('さま')
+        ? holder
+        : holder + ' さま';
+      set('after-a-holder', h);
+      set('ticket-holder-name', h);
+    } else {
+      set('after-a-holder', '');
+      set('ticket-holder-name', '');
+    }
+
+    const photo = data['after-photo-data'] || data['ticket-photo-data'];
+    const imgA = document.getElementById('after-a-photo');
+    if (imgA) {
+      imgA.src = photo || 'white.png.PNG';
+    }
+  };
+  </script>
+  <script src="form.js?v=8"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
